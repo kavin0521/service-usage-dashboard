@@ -11,4 +11,4 @@ createServer((req,res) => {
   if (!Object.hasOwn(types,path)) return res.writeHead(404).end('Not found')
   res.writeHead(200, {'Content-Type': types[path]+'; charset=utf-8', 'Cache-Control':'no-store'})
   res.end(path === '/api/usage' ? payload : readFileSync(new URL('./public'+(path==='/'?'/index.html':path), import.meta.url)))
-}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
+}).listen(port,'0.0.0.0',()=>console.log('http://127.0.0.1:'+port))

@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#17223c;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #e2e6ef}
+nav,main{width:min(1130px,94%);margin:auto}
+nav,nav b,.heading,.controls,.row{display:flex;align-items:center;gap:12px}
+nav{height:65px}
+nav b{font-size:21px;letter-spacing:-.9px;gap:9px}
+nav span{border-left:1px solid #ddd;padding-left:15px;color:#59657b}
+nav button{margin-left:auto}
+.heading,.row{justify-content:space-between}
+.heading{margin:27px 0 22px;align-items:end;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:-1.2px}
+h2{font-size:17px;letter-spacing:-.45px}
+#period,small,footer,#point,#message,#empty{color:#626e85;font-size:13px}
+.controls{align-items:end;flex-wrap:wrap;gap:9px}
+label{font-size:12px;color:#525f75;font-weight:600}
+input,select,button{font:inherit;font-size:13px;color:inherit;background:white;border:1px solid #d9dfeb;border-radius:8px;padding:0 12px;height:37px}
+label input,select{display:block;margin-top:4px;color:#202c45;font-weight:450}
+button,select{cursor:pointer}
+button{font-weight:600;color:#4943c3}
+button:hover{background:#f0efff}
+.cards,.middle{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:repeat(3,1fr)}
+.middle{grid-template-columns:2.05fr 1fr}
+article,dialog{border-radius:14px;background:white;border:1px solid #e0e5ef;padding:20px 23px;box-shadow:0 2px 4px #25345d05}
+.cards span{font-size:14px;color:#505e76;font-weight:550}
+strong{display:block;font-size:31px;letter-spacing:-1.2px;margin:3px 0}
+.focus{background:#202947;color:white;border-color:#202947;display:flex;flex-direction:column;align-items:start}
+#badge{color:#ffcb8a;background:#ffffff0e;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:600}
+.focus h2{font-size:25px;margin:9px 0 4px}
+.focus p{color:#d9dff1;margin-bottom:16px;line-height:1.65}
+.focus button{margin-top:auto;background:transparent;color:white;border:none;padding:0;height:26px}
+.focus button:hover,td button:hover{text-decoration:underline}
+#chart{position:relative;margin:29px 0 26px 49px;height:147px;display:flex;align-items:end;gap:clamp(2px,.4vw,7px)}
+#chart span{position:absolute;width:100%;height:1px;border-top:1px dashed #dce1ed;text-indent:-48px;font-size:11px;line-height:0;color:#64718a}
+#chart button{position:relative;height:100%;padding:0;border:none;flex:1;background:none;min-width:0}
+#chart button:before{content:"";position:absolute;bottom:0;height:var(--height);background:#635ae4;border-radius:4px 4px 0 0;width:min(100%,45px);left:50%;transform:translateX(-50%)}
+#chart button.partial:before{background:repeating-linear-gradient(135deg,#625ae2 0 3px,#bbb9ff 3px 6px)}
+#chart button:is(:hover,:focus):before{background:#3025be}
+#chart button:after{content:attr(data-label);position:absolute;top:105%;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:#64718a;font-weight:400}
+.table{padding:0;overflow:hidden;margin-bottom:32px}
+.table .row,footer,#message,#empty{padding:16px 23px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:12px 22px;border-bottom:1px solid #edf0f6}
+th{background:#f7f8fc;font-size:12px;color:#56647b;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+td button{height:auto;padding:0;border:none;font-size:14px}
+.alert{color:#ab460b;font-weight:650}
+dialog{max-width:min(540px,95%);color:inherit}
+dialog::backdrop{background:#121c4080}
+form{float:right}
+li{margin:12px 0}
+ul{padding-left:18px}
+@media(max-width:850px){
+.middle{grid-template-columns:1fr}
+article{padding:16px}
+strong{font-size:24px}
+.cards,.middle{gap:9px}
+}
+@media(max-width:620px){
+nav span{display:none}
+.heading{margin:16px 0}
+.cards{grid-template-columns:1fr 1fr}
+.cards article:first-child{grid-column:1/-1}
+.cards small{font-size:11px}
+.cards article{padding:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;width:100%}
+select,label input{width:100%;min-width:0}
+.row{flex-wrap:wrap;gap:3px}
+.table input{width:100%}
+#point{width:100%}
+#chart{gap:2px;margin-right:7px}
+}

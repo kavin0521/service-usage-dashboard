@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse | Service overview</title>
+<link rel="stylesheet" href="/style.css">
+<header><nav><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5046de"/><path d="M4 17h6l4-10 5 18 4-11 2 3h3" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>Pulse</b><span>Operations</span><button id="notes">Data notes</button></nav></header>
+<main>
+<div class="heading"><div><h1>Service overview</h1><div id="period"></div></div>
+<div class="controls"><label>Service<select id="service"><option value="">All services</option></select></label>
+<label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button id="reset">Reset</button></div></div>
+<p id="message" role="status">Loading usage…</p>
+<div id="results" hidden>
+<section class="cards">
+<article><span>Total requests</span><strong id="requests"></strong><small id="coverage"></small></article>
+<article><span>Total errors</span><strong id="errors"></strong><small id="impact"></small></article>
+<article><span>Error rate</span><strong id="rate"></strong><small>Errors ÷ requests</small></article>
+</section>
+<section class="middle">
+<article class="plot"><div class="row"><h2>Daily error rate</h2><span id="point"></span></div><div id="chart"></div></article>
+<article class="focus"><span id="badge"></span><h2 id="title"></h2><p id="reason"></p><button id="inspect"></button></article>
+</section>
+<article class="table"><div class="row"><h2>Service breakdown</h2><input id="search" type="search" placeholder="Search table…" aria-label="Search service table"></div>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>7-day change</th><th>Last day p95</th></tr></thead><tbody></tbody></table></div>
+<p id="empty" hidden>No matching services.</p>
+<footer>Change compares the last 7 days with the previous 7 in percentage points. A dash means data is unavailable or incomplete.</footer></article>
+</div>
+</main>
+<dialog><form method="dialog"><button>Close</button></form><h2>Data notes</h2><p id="summary"></p><ul></ul><p>Missing days stay empty. Rates use total errors divided by total requests. The review panel highlights the largest increase of at least 0.25 percentage points across two complete weeks.</p></dialog>
+<script type="module" src="/app.js"></script>
+</html>
